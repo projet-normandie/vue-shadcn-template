@@ -404,6 +404,10 @@ defineExpose({
   list-style-type: decimal;
 }
 
+.comment-content :deep(ol li[data-list="bullet"]) {
+  list-style-type: disc;
+}
+
 /* Compact editor for editing comments */
 .edit-mode-wrapper {
   border: 1px solid hsl(var(--border));

@@ -428,7 +428,9 @@ const handleImageUpload = async (file) => {
 // Watch for external content changes
 watch(() => props.modelValue, (newValue) => {
   if (quillInstance.value && newValue !== getCurrentHTML()) {
-    quillInstance.value.root.innerHTML = newValue
+    // Not root.innerHTML: Quill would drop the tags it does not know (e.g. <ul>)
+    const quill = quillInstance.value
+    quill.setContents(quill.clipboard.convert({ html: newValue }), 'silent')
   }
 })
 ```

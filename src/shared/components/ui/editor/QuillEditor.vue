@@ -1,6 +1,6 @@
 // src/components/ui/editor/QuillEditor.vue
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+import { ref, shallowRef, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { cn } from '@/core/lib/utils.ts'
 import type { HTMLAttributes } from 'vue'
 
@@ -24,7 +24,8 @@ interface QuillInstance {
     getContents(): any
     getText(): string
     getHTML(): string
-    setContents(delta: any): void
+    clipboard: { convert(content: { html: string }): any }
+    setContents(delta: any, source?: 'api' | 'silent'): void
     setText(text: string): void
     insertText(index: number, text: string, formats?: any): void
     deleteText(index: number, length: number): void
@@ -74,7 +75,8 @@ const emit = defineEmits<{
 
 // Reactive references
 const editorContainer = ref<HTMLElement>()
-const quillInstance = ref<QuillInstance | null>(null)
+// shallowRef: Quill compares its internal objects by identity, a deep proxy breaks it
+const quillInstance = shallowRef<QuillInstance | null>(null)
 const isReady = ref(false)
 const loading = ref(true)
 
@@ -142,6 +144,15 @@ const getDefaultFormats = () => {
 }
 
 /**
+ * Load HTML into the editor.
+ * Never write it into root.innerHTML: Quill drops the tags it does not know (e.g. <ul>).
+ */
+const loadHTML = (html: string, source: 'api' | 'silent') => {
+    const quill = quillInstance.value
+    quill?.setContents(quill.clipboard.convert({ html }), source)
+}
+
+/**
  * Initialize Quill editor
  */
 const initializeQuill = async () => {
@@ -168,7 +179,7 @@ const initializeQuill = async () => {
 
         // Set initial content
         if (props.modelValue) {
-            quillInstance.value.root.innerHTML = props.modelValue
+            loadHTML(props.modelValue, 'silent')
         }
 
         // Setup event listeners
@@ -224,7 +235,7 @@ watch(() => props.modelValue, (newValue) => {
 
     const currentHTML = quillInstance.value.root.innerHTML
     if (newValue !== currentHTML) {
-        quillInstance.value.root.innerHTML = newValue || ''
+        loadHTML(newValue || '', 'silent')
     }
 })
 
@@ -260,9 +271,7 @@ const getHTML = () => {
 }
 
 const setContent = (content: string) => {
-    if (quillInstance.value) {
-        quillInstance.value.root.innerHTML = content
-    }
+    loadHTML(content, 'api')
 }
 
 // Expose methods

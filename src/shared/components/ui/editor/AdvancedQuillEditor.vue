@@ -1,6 +1,6 @@
 // src/components/ui/editor/AdvancedQuillEditor.vue
 <script setup lang="ts">
-import { ref, onMounted, watch, nextTick } from 'vue'
+import { ref, shallowRef, onMounted, watch, nextTick } from 'vue'
 import { cn } from '@/core/lib/utils.ts'
 import { QuillImageHandler, type ImageUploadOptions } from './QuillImageHandler.ts'
 import type { HTMLAttributes } from 'vue'
@@ -51,7 +51,8 @@ const emit = defineEmits<{
 
 // Reactive references
 const editorContainer = ref<HTMLElement>()
-const quillInstance = ref<any>(null)
+// shallowRef: Quill compares its internal objects by identity, a deep proxy breaks it
+const quillInstance = shallowRef<any>(null)
 const imageHandler = ref<QuillImageHandler | null>(null)
 const isReady = ref(false)
 const loading = ref(true)
@@ -145,6 +146,15 @@ const handleImageUpload = async (file: File): Promise<string> => {
 }
 
 /**
+ * Load HTML into the editor.
+ * Never write it into root.innerHTML: Quill drops the tags it does not know (e.g. <ul>).
+ */
+const loadHTML = (html: string, source: 'api' | 'silent') => {
+    const quill = quillInstance.value
+    quill?.setContents(quill.clipboard.convert({ html }), source)
+}
+
+/**
  * Initialize Quill editor with advanced features
  */
 const initializeQuill = async () => {
@@ -182,7 +192,7 @@ const initializeQuill = async () => {
 
         // Set initial content
         if (props.modelValue) {
-            quillInstance.value.root.innerHTML = props.modelValue
+            loadHTML(props.modelValue, 'silent')
         }
 
         // Setup event listeners
@@ -238,7 +248,7 @@ watch(() => props.modelValue, (newValue) => {
 
     const currentHTML = quillInstance.value.root.innerHTML
     if (newValue !== currentHTML) {
-        quillInstance.value.root.innerHTML = newValue || ''
+        loadHTML(newValue || '', 'silent')
     }
 })
 
@@ -274,9 +284,7 @@ const getHTML = () => {
 }
 
 const setContent = (content: string) => {
-    if (quillInstance.value) {
-        quillInstance.value.root.innerHTML = content
-    }
+    loadHTML(content, 'api')
 }
 
 const insertImageFromUrl = (url: string) => {
