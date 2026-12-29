@@ -1,5 +1,7 @@
 import auth from './auth.ts'
+import profile from './profile.ts'
 
 export default {
-    auth
+    auth,
+    profile,
 }
