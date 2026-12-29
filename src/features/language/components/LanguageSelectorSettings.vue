@@ -43,7 +43,6 @@ const languageDescriptions: Record<SupportedLocale, string> = {
   fr: 'Français (France)', 
   es: 'Español (España)',
   ja: '日本語 (日本)',
-  de: 'Deutsch (Deutschland)',
   it: 'Italiano (Italia)',
   'zh-cn': '简体中文 (中国)',
   'pt-br': 'Português (Brasil)'

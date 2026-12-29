@@ -12,9 +12,9 @@ const analyticsPlugin = {
     /**
      * Install the plugin
      * @param app Vue application instance
-     * @param router
+     * @param options Plugin options containing the Vue Router instance
      */
-    install(app: App, router: { router: Router }): void {
+    install(app: App, { router }: { router: Router }): void {
         const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || ''
         const environment = import.meta.env.VITE_ENV || 'development'
         const isDevelopment = import.meta.env.DEV

@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle
 } from '@/shared/components/ui/card'
-import { Badge } from '@/shared/components/ui/badge'
+import { Badge, type BadgeVariants } from '@/shared/components/ui/badge'
 
 // Rules data for French
 const rulesData = {
@@ -141,7 +141,7 @@ const rulesData = {
   }
 }
 
-const getSeverityBadge = (severity: string) => {
+const getSeverityBadge = (severity: string): { variant: BadgeVariants['variant']; text: string } => {
   switch (severity) {
     case 'high':
       return { variant: 'destructive', text: 'Strict' }

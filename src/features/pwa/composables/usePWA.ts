@@ -212,8 +212,8 @@ export function usePWA() {
     /**
      * Handle install prompt ready event from PWA service
      */
-    const handleInstallPromptReady = (event: CustomEvent) => {
-        console.log('Install prompt ready event received', event.detail)
+    const handleInstallPromptReady = (event: Event) => {
+        console.log('Install prompt ready event received', (event as CustomEvent).detail)
         state.canInstall = true
         state.installPrompt = pwaService.getInstallPrompt()
         console.log('PWA install prompt ready')

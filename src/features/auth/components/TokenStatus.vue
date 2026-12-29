@@ -5,6 +5,12 @@ import { Button } from '@/shared/components/ui/button'
 import { RefreshCw } from 'lucide-vue-next'
 import { useI18n } from '@/core/i18n'
 
+withDefaults(defineProps<{
+  showRefreshButton?: boolean
+}>(), {
+  showRefreshButton: false
+})
+
 const authStore = useAuthStore()
 const { t } = useI18n()
 const refreshing = ref(false)

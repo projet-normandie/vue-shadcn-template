@@ -9,7 +9,7 @@ import { Button } from '@/shared/components/ui/button'
 const { availableLocales, t } = useI18n()
 
 // Define menu-only locales (main languages shown in header)
-const menuOnlyLocales: Record<SupportedLocale, string> = {
+const menuOnlyLocales: Partial<Record<SupportedLocale, string>> = {
   en: availableLocales.en,
   fr: availableLocales.fr,
   ja: availableLocales.ja,

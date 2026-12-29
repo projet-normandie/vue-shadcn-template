@@ -1,10 +1,10 @@
 <!-- src/views/Contact.vue -->
 <script setup lang="ts">
-import { ref, watch, nextTick, markRaw } from 'vue'
+import { ref, shallowRef, watch, nextTick, type Component } from 'vue'
 import { useI18n } from '@/core/i18n'
 
 const { locale } = useI18n()
-const currentComponent = ref(null)
+const currentComponent = shallowRef<Component | null>(null)
 const isLoading = ref(true)
 
 // Function to load the correct component
@@ -29,8 +29,7 @@ const loadComponent = async () => {
         break
     }
 
-    // Use markRaw to prevent Vue from making the component reactive
-    currentComponent.value = markRaw(component)
+    currentComponent.value = component
   } catch (error) {
     console.error('Error loading Contact component:', error)
   } finally {

@@ -245,7 +245,7 @@ const { t } = useI18n()
 const { formatDate } = useDateFormatter()
 
 // Reference to the CommentList component for method calls
-const commentListRef = ref(null)
+const commentListRef = ref<InstanceType<typeof CommentList> | null>(null)
 
 /**
  * Handle comment added event to refresh comments list

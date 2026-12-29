@@ -52,19 +52,9 @@ const isTokenExpired = computed(() => {
 });
 
 /**
- * Handle profile info update
- */
-const handleProfileUpdate = () => {
-  // Refresh user data if needed
-  if (typeof authStore.refreshUserData === 'function') {
-    authStore.refreshUserData();
-  }
-};
-
-/**
  * Handle accordion item change
  */
-const handleAccordionChange = (value) => {
+const handleAccordionChange = (value: string) => {
   activeAccordionItem.value = value ? [value] : [];
   // If there's a selected item, update the active tab as well
   if (value) {
@@ -75,7 +65,7 @@ const handleAccordionChange = (value) => {
 /**
  * Handle tab change
  */
-const handleTabChange = (value) => {
+const handleTabChange = (value: string) => {
   activeTab.value = value;
   // Synchronize accordion selection with tab
   activeAccordionItem.value = [value];
@@ -125,7 +115,7 @@ onUnmounted(() => {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <ProfileInfoTab @profile-updated="handleProfileUpdate" />
+                    <ProfileInfoTab />
                   </AccordionContent>
                 </AccordionItem>
 
@@ -137,7 +127,7 @@ onUnmounted(() => {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <ProfileAvatarTab @avatar-updated="handleProfileUpdate" />
+                    <ProfileAvatarTab />
                   </AccordionContent>
                 </AccordionItem>
 
@@ -178,11 +168,11 @@ onUnmounted(() => {
               </TabsList>
 
               <TabsContent value="info" class="mt-0">
-                <ProfileInfoTab @profile-updated="handleProfileUpdate" />
+                <ProfileInfoTab />
               </TabsContent>
 
               <TabsContent value="avatar" class="mt-0">
-                <ProfileAvatarTab @avatar-updated="handleProfileUpdate" />
+                <ProfileAvatarTab />
               </TabsContent>
 
               <TabsContent value="password" class="mt-0">

@@ -5,7 +5,7 @@ import RoleAwareContent from './RoleAwareContent.vue';
 import * as authUtils from '@/features/auth/utils/auth.utils.ts';
 import { useI18n } from '@/core/i18n';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
-import { Badge } from '@/shared/components/ui/badge';
+import { Badge, type BadgeVariants } from '@/shared/components/ui/badge';
 
 const authStore = useAuthStore();
 const { t } = useI18n();
@@ -14,7 +14,7 @@ const { t } = useI18n();
  * Get main roles for display with appropriate styling
  */
 const mainRoles = computed(() => {
-  const roles = [];
+  const roles: { key: string; label: string; variant: BadgeVariants['variant'] }[] = [];
 
   if (authUtils.isSuperAdmin()) roles.push({
     key: 'super-admin',
@@ -43,8 +43,6 @@ const allRoles = computed(() => {
  * Count roles by category
  */
 const roleCategories = computed(() => {
-  if (!authStore.user || !authStore.user.roles) return {};
-
   const categories = {
     admin: 0,
     sonata: 0,

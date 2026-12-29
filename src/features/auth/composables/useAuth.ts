@@ -20,11 +20,6 @@ export function useAuth() {
     const user = computed(() => authStore.user)
 
     /**
-     * Get the current player
-     */
-    const player = computed(() => authStore.player)
-
-    /**
      * Check if authentication is loading
      */
     const isLoading = computed(() => authStore.isLoading)
@@ -39,25 +34,17 @@ export function useAuth() {
      */
     const isTokenExpired = computed(() => authStore.isTokenExpired)
 
-    /**
-     * Get the current user's friends
-     */
-    const friends = computed(() => authStore.friends || [])
-
     return {
         // State
         isAuthenticated,
         user,
-        player,
         isLoading,
         error,
         isTokenExpired,
-        friends,
 
         // Actions
         login: authStore.login.bind(authStore),
         logout: authStore.logout.bind(authStore),
         refreshToken: authStore.refreshAuthToken.bind(authStore),
-        addFriend: authStore.addFriend.bind(authStore),
     }
 }

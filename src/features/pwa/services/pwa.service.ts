@@ -1,5 +1,5 @@
 // src/services/pwa.service.ts
-import { Workbox } from 'workbox-window'
+import { Workbox, type WorkboxLifecycleEvent } from 'workbox-window'
 
 /**
  * PWA Install Event interface
@@ -7,15 +7,6 @@ import { Workbox } from 'workbox-window'
 interface PWAInstallEvent extends Event {
     prompt(): Promise<{ outcome: 'accepted' | 'dismissed' }>
     userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
-}
-
-/**
- * Workbox Event interface
- */
-interface WorkboxEvent {
-    isUpdate?: boolean
-    type: string
-    target: Workbox
 }
 
 /**
@@ -123,7 +114,7 @@ class PWAService {
         if (!this.wb) return
 
         // Service worker installed for the first time
-        this.wb.addEventListener('installed', (event: WorkboxEvent) => {
+        this.wb.addEventListener('installed', (event: WorkboxLifecycleEvent) => {
             console.log('🎉 PWA installed successfully')
             this.offlineReady = true
 
@@ -149,7 +140,7 @@ class PWAService {
         })
 
         // Service worker activation
-        this.wb.addEventListener('activated', (event: WorkboxEvent) => {
+        this.wb.addEventListener('activated', (event: WorkboxLifecycleEvent) => {
             if (event.isUpdate) {
                 console.log('🚀 PWA updated and activated')
             }

@@ -1,7 +1,7 @@
 <!-- src/components/pwa/PWAStatus.vue -->
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Badge } from '@/shared/components/ui/badge'
+import { computed, type Component } from 'vue'
+import { Badge, type BadgeVariants } from '@/shared/components/ui/badge'
 import { Button } from '@/shared/components/ui/button'
 import { Separator } from '@/shared/components/ui/separator'
 import { Progress } from '@/shared/components/ui/progress'
@@ -34,10 +34,24 @@ const {
   installing
 } = usePWA()
 
+interface StatusBadge {
+  label: string
+  variant: BadgeVariants['variant']
+  icon: Component
+}
+
+// Debug information (window and navigator are not accessible from the template)
+const isDev = import.meta.env.DEV
+const debugInfo = {
+  beforeInstallPrompt: 'beforeinstallprompt' in window,
+  standalone: window.matchMedia('(display-mode: standalone)').matches,
+  userAgent: navigator.userAgent.substring(0, 50)
+}
+
 /**
  * Get connection status with appropriate styling
  */
-const connectionStatus = computed(() => {
+const connectionStatus = computed<StatusBadge>(() => {
   return {
     label: isOnline.value ? 'Online' : 'Offline',
     variant: isOnline.value ? 'default' : 'destructive',
@@ -48,7 +62,7 @@ const connectionStatus = computed(() => {
 /**
  * Get app mode status
  */
-const appModeStatus = computed(() => {
+const appModeStatus = computed<StatusBadge>(() => {
   return {
     label: isPWA.value ? 'PWA Mode' : 'Browser Mode',
     variant: isPWA.value ? 'default' : 'secondary',
@@ -59,7 +73,7 @@ const appModeStatus = computed(() => {
 /**
  * Get install status - improved detection
  */
-const installStatus = computed(() => {
+const installStatus = computed<StatusBadge & { canInstall: boolean }>(() => {
   // Check multiple conditions for better detection
   const hasBeforeInstallPrompt = 'beforeinstallprompt' in window
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches
@@ -104,7 +118,7 @@ const installStatus = computed(() => {
 /**
  * Get offline status
  */
-const offlineStatus = computed(() => {
+const offlineStatus = computed<StatusBadge>(() => {
   return {
     label: offlineReady.value ? 'Ready' : 'Loading',
     variant: offlineReady.value ? 'default' : 'secondary',
@@ -115,7 +129,7 @@ const offlineStatus = computed(() => {
 /**
  * Get update status
  */
-const updateStatus = computed(() => {
+const updateStatus = computed<StatusBadge>(() => {
   return {
     label: updateAvailable.value ? 'Update Available' : 'Up to Date',
     variant: updateAvailable.value ? 'destructive' : 'default',
@@ -295,13 +309,13 @@ const handleUpdate = async () => {
     </div>
 
     <!-- Debug Information (only in development) -->
-    <div v-if="$env?.DEV" class="mt-4 p-3 bg-gray-50 rounded-lg text-xs">
+    <div v-if="isDev" class="mt-4 p-3 bg-gray-50 rounded-lg text-xs">
       <strong>Debug Info:</strong><br>
       Can Install: {{ canInstall }}<br>
       Is PWA: {{ isPWA }}<br>
-      beforeinstallprompt: {{ 'beforeinstallprompt' in window }}<br>
-      Standalone: {{ window.matchMedia('(display-mode: standalone)').matches }}<br>
-      User Agent: {{ navigator.userAgent.substring(0, 50) }}...
+      beforeinstallprompt: {{ debugInfo.beforeInstallPrompt }}<br>
+      Standalone: {{ debugInfo.standalone }}<br>
+      User Agent: {{ debugInfo.userAgent }}...
     </div>
   </div>
 </template>

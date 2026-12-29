@@ -13,6 +13,9 @@ export interface Article {
     picture: string
     publishedAt: string
     excerpt?: string  // Optional excerpt for article preview
+    updatedAt?: string
+    views?: number
+    gameRelated?: boolean
 }
 
 /**

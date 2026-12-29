@@ -27,8 +27,7 @@ import {
     Lightbulb
 } from 'lucide-vue-next'
 import toastService from '@/shared/services/toast.service'
-import { Quill } from 'quill'
-import { DeltaOperation } from 'quill'
+import type { Delta } from 'quill'
 
 /**
  * Complete test page for Quill editor components
@@ -255,13 +254,13 @@ const getEditorImages = () => {
 /**
  * Handle editor events
  */
-const handleEditorReady = (editor: Quill, type: string) => {
+const handleEditorReady = (editor: unknown, type: string) => {
     console.log(`${type} editor ready:`, editor)
     toastService.success('Editor ready', `${type} editor initialized`)
 }
 
-const handleTextChange = (delta: DeltaOperation[], source: string, type: string) => {
-    console.log(`${type} text change:`, { delta, source })
+const handleTextChange = (delta: Delta, oldDelta: Delta, source: string, type: string) => {
+    console.log(`${type} text change:`, { delta, oldDelta, source })
 }
 
 const handleImageUploaded = (url: string, file?: File) => {

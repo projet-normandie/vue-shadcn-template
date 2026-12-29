@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
+
+type SpinnerSize = "sm" | "md" | "lg"
+
 /**
  * Spinner component for loading states
  *
@@ -10,7 +14,7 @@
  */
 defineProps({
   size: {
-    type: String,
+    type: String as PropType<SpinnerSize>,
     default: "md",
     validator: (value: string) => ["sm", "md", "lg"].includes(value)
   },
@@ -31,7 +35,7 @@ defineProps({
 /**
  * Size classes for the spinner
  */
-const sizeClass = {
+const sizeClass: Record<SpinnerSize, string> = {
   sm: "h-4 w-4",
   md: "h-5 w-5",
   lg: "h-6 w-6"

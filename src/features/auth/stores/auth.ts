@@ -146,6 +146,15 @@ export const useAuthStore = defineStore('auth', {
         },
 
         /**
+         * Update the current user's data in the store
+         * @param data Partial user data to merge
+         */
+        updateUserData(data: Partial<User>) {
+            if (!this.user) return
+            this.user = { ...this.user, ...data }
+        },
+
+        /**
          * Refresh the authentication token
          * @returns Promise<boolean> True if token refresh was successful
          */

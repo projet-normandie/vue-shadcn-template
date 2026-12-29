@@ -110,12 +110,7 @@ const onSubmit = async (event: Event) => {
       }
 
       // Update auth store with new data
-      if (typeof authStore.updateUserData === 'function') {
-        authStore.updateUserData({
-          ...authStore.user,
-          username: formValues.value.username
-        });
-      }
+      authStore.updateUserData({ username: formValues.value.username });
 
       // Show success notification
       toastService.success(t('profile.success.title'), t('profile.success.updated'));

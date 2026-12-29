@@ -308,8 +308,6 @@ onMounted(() => {
                 :src="avatarUrl"
                 alt="Current avatar"
                 class="h-full w-full object-cover"
-                @load="hasAvatarLoaded = true"
-                @error="hasAvatarLoaded = false"
             />
 
             <!-- Placeholder if no avatar -->
