@@ -27,7 +27,7 @@ const { t } = useI18n();
 
 // Current active tab/accordionItem
 const activeTab = ref('info');
-const activeAccordionItem = ref(['info']); // For accordion, need array of active items
+const activeAccordionItem = ref('info'); // Empty string when every item is collapsed
 
 // Track window width for responsive design
 const windowWidth = ref(window.innerWidth);
@@ -54,21 +54,21 @@ const isTokenExpired = computed(() => {
 /**
  * Handle accordion item change
  */
-const handleAccordionChange = (value: string) => {
-  activeAccordionItem.value = value ? [value] : [];
+const handleAccordionChange = (value: unknown) => {
+  activeAccordionItem.value = typeof value === 'string' ? value : '';
   // If there's a selected item, update the active tab as well
-  if (value) {
-    activeTab.value = value;
+  if (activeAccordionItem.value) {
+    activeTab.value = activeAccordionItem.value;
   }
 };
 
 /**
  * Handle tab change
  */
-const handleTabChange = (value: string) => {
-  activeTab.value = value;
+const handleTabChange = (value: string | number) => {
+  activeTab.value = String(value);
   // Synchronize accordion selection with tab
-  activeAccordionItem.value = [value];
+  activeAccordionItem.value = activeTab.value;
 };
 
 // Add event listener for resize on mount
@@ -104,8 +104,8 @@ onUnmounted(() => {
               <Accordion
                   type="single"
                   collapsible
-                  :value="activeAccordionItem[0]"
-                  @update:value="handleAccordionChange"
+                  :model-value="activeAccordionItem"
+                  @update:model-value="handleAccordionChange"
               >
                 <AccordionItem value="info">
                   <AccordionTrigger>
@@ -148,8 +148,8 @@ onUnmounted(() => {
             <!-- Desktop: Regular tabs -->
             <Tabs
                 v-else
-                :value="activeTab"
-                @update:value="handleTabChange"
+                :model-value="activeTab"
+                @update:model-value="handleTabChange"
                 class="w-full"
             >
               <TabsList class="grid w-full grid-cols-3 mb-6">
