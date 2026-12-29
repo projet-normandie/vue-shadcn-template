@@ -85,8 +85,8 @@ const loadComments = async (page = 1, forceReload = false) => {
     commentsLoaded.value = true;
   } catch (err: unknown) {
     const apiError = err as ApiError;
-    error.value = apiError.response?.data?.message || t('comments.error.loadFailed');
-    toastService.error(t('comments.error.title'), error.value);
+    error.value = apiError.response?.data?.message || t('article.comments.error.loadFailed');
+    toastService.error(t('article.comments.error.title'), error.value);
   } finally {
     loading.value = false;
   }
@@ -156,8 +156,8 @@ const saveComment = async (commentId: number) => {
 
   if (!comment || !isCommentAuthor(comment)) {
     toastService.error(
-        t('comments.error.title'),
-        t('comments.error.notAuthorized')
+        t('article.comments.error.title'),
+        t('article.comments.error.notAuthorized')
     )
     editingCommentId.value = null
     return
@@ -175,15 +175,15 @@ const saveComment = async (commentId: number) => {
       comments.value[index].updatedAt = new Date().toISOString()
     }
 
-    toastService.success(t('comments.success.title'), t('comments.success.updated'))
+    toastService.success(t('article.comments.success.title'), t('article.comments.success.updated'))
 
     // Exit edit mode
     editingCommentId.value = null
     editContent.value = ''
   } catch (err: unknown) {
     const apiError = err as ApiError
-    const errorMsg = apiError.response?.data?.message || t('comments.error.updateFailed')
-    toastService.error(t('comments.error.title'), errorMsg)
+    const errorMsg = apiError.response?.data?.message || t('article.comments.error.updateFailed')
+    toastService.error(t('article.comments.error.title'), errorMsg)
   } finally {
     loading.value = false
   }
@@ -223,7 +223,7 @@ defineExpose({
     <div class="flex items-center gap-2">
       <MessageSquare class="h-5 w-5" />
       <h3 class="text-lg font-medium">
-        {{ t('comments.title') }} ({{ totalItems }})
+        {{ t('article.comments.title') }} ({{ totalItems }})
       </h3>
     </div>
 
@@ -241,7 +241,7 @@ defineExpose({
     <!-- Empty state -->
     <div v-else-if="!comments.length" class="text-center py-8 text-muted-foreground">
       <MessageSquare class="h-12 w-12 mx-auto mb-2 opacity-20" />
-      <p>{{ t('comments.empty') }}</p>
+      <p>{{ t('article.comments.empty') }}</p>
     </div>
 
     <!-- Comments list -->
@@ -261,7 +261,7 @@ defineExpose({
                   <time :datetime="comment.createdAt">{{ formatDate(comment.createdAt) }}</time>
                   <template v-if="comment.updatedAt">
                     <span class="px-1">•</span>
-                    <span>{{ t('comments.edited') }}</span>
+                    <span>{{ t('article.comments.edited') }}</span>
                   </template>
                 </div>
               </div>
@@ -289,7 +289,7 @@ defineExpose({
                       class="flex w-full items-center gap-2 px-4 py-2 text-sm hover:bg-gray-100"
                   >
                     <Pencil class="h-4 w-4" />
-                    {{ t('comments.actions.edit') }}
+                    {{ t('article.comments.actions.edit') }}
                   </button>
                 </div>
               </div>
@@ -301,7 +301,7 @@ defineExpose({
             <div class="edit-mode-wrapper">
               <QuillEditor
                   v-model="editContent"
-                  :placeholder="t('comments.form.placeholder')"
+                  :placeholder="t('article.comments.form.placeholder')"
                   :toolbar="toolbarConfigs.basic"
                   height="150px"
                   class="w-full"
@@ -314,7 +314,7 @@ defineExpose({
                   @click="cancelEditing"
                   class="btn"
               >
-                {{ t('comments.actions.cancel') }}
+                {{ t('article.comments.actions.cancel') }}
               </Button>
               <Button
                   size="sm"
@@ -323,7 +323,7 @@ defineExpose({
                   class="btn"
               >
                 <Spinner v-if="loading" color="text-white" size="sm" :mr="true" />
-                {{ t('comments.actions.save') }}
+                {{ t('article.comments.actions.save') }}
               </Button>
             </div>
           </div>
@@ -344,7 +344,7 @@ defineExpose({
             class="gap-2"
         >
           <Spinner v-if="loading" color="text-primary" size="sm" :mr="false" />
-          {{ t('comments.loadMore') }}
+          {{ t('article.comments.loadMore') }}
         </Button>
       </div>
     </div>

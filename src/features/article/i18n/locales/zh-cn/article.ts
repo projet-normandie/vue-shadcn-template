@@ -15,6 +15,10 @@ export default {
         title: '操作',
         share: '分享',
         print: '打印',
+        linkCopied: '链接已复制到剪贴板',
+    },
+    gaming: {
+        title: '游戏统计'
     },
     error: {
         title: '错误',
@@ -38,6 +42,7 @@ export default {
         readMore: '阅读更多',
         previous: '上一页',
         next: '下一页',
+        noArticles: '暂无文章',
         noResults: '未找到文章',
         noResultsSearch: '没有文章匹配您的搜索条件',
         showing: '显示第 {start} 到 {end} 项，共 {total} 篇文章',

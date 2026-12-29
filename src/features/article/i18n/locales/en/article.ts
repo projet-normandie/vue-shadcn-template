@@ -15,6 +15,10 @@ export default {
         title: 'Actions',
         share: 'Share',
         print: 'Print',
+        linkCopied: 'Link copied to clipboard',
+    },
+    gaming: {
+        title: 'Gaming statistics'
     },
     error: {
         title: 'Error',
@@ -38,6 +42,7 @@ export default {
         readMore: 'Read more',
         previous: 'Previous',
         next: 'Next',
+        noArticles: 'No articles available',
         noResults: 'No articles found',
         noResultsSearch: 'No articles match your search criteria',
         showing: 'Showing {start} to {end} of {total} articles',

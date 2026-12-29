@@ -15,6 +15,10 @@ export default {
         title: 'Acciones',
         share: 'Compartir',
         print: 'Imprimir',
+        linkCopied: 'Enlace copiado al portapapeles',
+    },
+    gaming: {
+        title: 'Estadísticas de juego'
     },
     error: {
         title: 'Error',
@@ -38,6 +42,7 @@ export default {
         readMore: 'Leer más',
         previous: 'Anterior',
         next: 'Siguiente',
+        noArticles: 'No hay artículos disponibles',
         noResults: 'No se encontraron artículos',
         noResultsSearch: 'No hay artículos que coincidan con tus criterios de búsqueda',
         showing: 'Mostrando {start} a {end} de {total} artículos',

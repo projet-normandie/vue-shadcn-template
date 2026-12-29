@@ -15,6 +15,10 @@ export default {
         title: 'アクション',
         share: '共有',
         print: '印刷',
+        linkCopied: 'リンクをクリップボードにコピーしました',
+    },
+    gaming: {
+        title: 'ゲーム統計'
     },
     error: {
         title: 'エラー',
@@ -38,6 +42,7 @@ export default {
         readMore: '続きを読む',
         previous: '前へ',
         next: '次へ',
+        noArticles: '記事がありません',
         noResults: '記事が見つかりません',
         noResultsSearch: '検索条件に一致する記事がありません',
         showing: '{total}件中{start}〜{end}件を表示',

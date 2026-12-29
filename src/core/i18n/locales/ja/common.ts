@@ -29,4 +29,5 @@ export default {
     limit: '制限',
     showMore: 'もっと見る',
     showLess: '少なく表示',
+    noPermission: 'このコンテンツを表示するために必要な権限がありません。',
 }

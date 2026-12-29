@@ -127,8 +127,8 @@ const handleSubmit = async () => {
 
     // Show success notification
     toastService.success(
-        t('comments.success.title'),
-        t('comments.success.added')
+        t('article.comments.success.title'),
+        t('article.comments.success.added')
     )
 
     // Emit event to parent
@@ -137,11 +137,11 @@ const handleSubmit = async () => {
     console.error('Error submitting comment:', err)
 
     const apiError = err as ApiError
-    error.value = apiError.response?.data?.message || t('comments.error.default')
+    error.value = apiError.response?.data?.message || t('article.comments.error.default')
 
     // Show error notification
     toastService.error(
-        t('comments.error.title'),
+        t('article.comments.error.title'),
         error.value
     )
   } finally {
@@ -174,13 +174,13 @@ const clearContent = () => {
       <!-- Header -->
       <div class="flex items-center gap-2 mb-4">
         <MessageSquare class="h-5 w-5 text-primary" />
-        <h3 class="font-medium">{{ t('comments.form.title') }}</h3>
+        <h3 class="font-medium">{{ t('article.comments.form.title') }}</h3>
       </div>
 
       <!-- Not logged in message -->
       <div v-if="!isAuthenticated" class="flex items-center gap-2 text-sm p-3 bg-amber-50 text-amber-700 rounded-md mb-4">
         <AlertCircle class="h-5 w-5 flex-shrink-0" />
-        <p>{{ t('comments.loginRequired') }} <RouterLink :to="{name: 'Login'}" class="font-medium underline">{{ t('comments.loginLink') }}</RouterLink></p>
+        <p>{{ t('article.comments.loginRequired') }} <RouterLink :to="{name: 'Login'}" class="font-medium underline">{{ t('article.comments.loginLink') }}</RouterLink></p>
       </div>
 
       <!-- Error message -->
@@ -193,15 +193,15 @@ const clearContent = () => {
       <div class="space-y-4">
         <div>
           <label class="block text-sm font-medium mb-2">
-            {{ t('comments.form.content') }}
+            {{ t('article.comments.form.content') }}
             <span class="text-red-500 ml-1">*</span>
           </label>
 
           <!-- Character count and validation info -->
           <div class="flex justify-between items-center text-xs text-muted-foreground mb-2">
-            <span>{{ t('comments.form.minCharacters') }}</span>
+            <span>{{ t('article.comments.form.minCharacters') }}</span>
             <span :class="{ 'text-red-500': characterCount > 0 && characterCount < 3 }">
-              {{ characterCount }} {{ t('comments.form.characters') }}
+              {{ characterCount }} {{ t('article.comments.form.characters') }}
             </span>
           </div>
 
@@ -209,7 +209,7 @@ const clearContent = () => {
           <QuillEditor
               ref="editorRef"
               v-model="content"
-              :placeholder="t('comments.form.placeholder')"
+              :placeholder="t('article.comments.form.placeholder')"
               :toolbar="toolbarConfigs.basic"
               height="200px"
               :read-only="!isAuthenticated"
@@ -219,7 +219,7 @@ const clearContent = () => {
 
           <!-- Helper text -->
           <p class="text-xs text-muted-foreground mt-2">
-            {{ t('comments.form.helpText') }}
+            {{ t('article.comments.form.helpText') }}
           </p>
         </div>
       </div>
@@ -235,7 +235,7 @@ const clearContent = () => {
           :disabled="isSubmitting"
           class="text-muted-foreground hover:text-foreground"
       >
-        {{ t('comments.form.clear') }}
+        {{ t('article.comments.form.clear') }}
       </Button>
       <div v-else></div>
 
@@ -247,11 +247,11 @@ const clearContent = () => {
       >
         <template v-if="isSubmitting">
           <Spinner color="text-white" size="sm" :mr="true" />
-          {{ t('comments.form.submitting') }}
+          {{ t('article.comments.form.submitting') }}
         </template>
         <template v-else>
           <MessageSquare class="h-4 w-4 mr-2" />
-          {{ t('comments.form.submit') }}
+          {{ t('article.comments.form.submit') }}
         </template>
       </Button>
     </CardFooter>

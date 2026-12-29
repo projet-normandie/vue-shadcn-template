@@ -3,6 +3,10 @@
 export default {
     name: 'Vue Shadcn Template',
     description: 'A fully-featured Vue 3 application template with authentication, internationalization, UI components, and responsive design.',
+    stats: {
+        games: 'Games',
+        records: 'Records'
+    },
     home: {
         seo: {
             title: 'Home',

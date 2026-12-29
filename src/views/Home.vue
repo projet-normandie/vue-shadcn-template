@@ -27,8 +27,8 @@
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>{{ t('home.features.feature2.title') }}</CardTitle>
-          <CardDescription>{{ t('home.features.feature2.description') }}</CardDescription>
+          <CardTitle>{{ t('home.features.feature3.title') }}</CardTitle>
+          <CardDescription>{{ t('home.features.feature3.description') }}</CardDescription>
         </CardHeader>
       </Card>
     </div>

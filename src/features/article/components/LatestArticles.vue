@@ -33,7 +33,7 @@ const fetchLatestArticles = async () => {
     articles.value = await articleService.getLatestArticles(5)
   } catch (error) {
     console.error('Failed to fetch articles:', error)
-    toastService.error(t('articles.error.title'), t('articles.error.loadFailed'))
+    toastService.error(t('article.error.title'), t('article.error.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -47,12 +47,12 @@ onMounted(() => {
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h2 class="text-2xl font-bold">{{ t('articles.latest') }}</h2>
+      <h2 class="text-2xl font-bold">{{ t('article.latest') }}</h2>
       <RouterLink
           :to="{name: 'ArticleList'}"
           class="text-primary hover:underline flex items-center gap-1"
       >
-        {{ t('articles.viewAll') }}
+        {{ t('article.viewAll') }}
         <ArrowRight class="h-4 w-4" />
       </RouterLink>
     </div>
@@ -100,7 +100,7 @@ onMounted(() => {
 
     <!-- Empty state -->
     <div v-else class="text-center py-8">
-      <p class="text-muted-foreground">{{ t('articles.noArticles') }}</p>
+      <p class="text-muted-foreground">{{ t('article.noArticles') }}</p>
     </div>
   </div>
 </template>
