@@ -258,7 +258,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute, useRouter, isNavigationFailure, NavigationFailureType } from 'vue-router'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Button } from '@/shared/components/ui/button'
 import { Input } from '@/shared/components/ui/input'
@@ -382,8 +382,7 @@ const loadArticles = async () => {
 const goToPage = (page: number) => {
   if (page >= 1 && page <= totalPages.value && page !== currentPage.value) {
     currentPage.value = page
-    updateUrl()
-    loadArticles()
+    applyFilters()
 
     // Scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -395,8 +394,7 @@ const goToPage = (page: number) => {
  */
 const handleSearch = () => {
   currentPage.value = 1
-  updateUrl()
-  loadArticles()
+  applyFilters()
 }
 
 /**
@@ -407,8 +405,7 @@ const handleSortChange = (value: unknown) => {
   sortBy.value = field
   sortOrder.value = order
   currentPage.value = 1
-  updateUrl()
-  loadArticles()
+  applyFilters()
 }
 
 /**
@@ -417,14 +414,14 @@ const handleSortChange = (value: unknown) => {
 const handleItemsPerPageChange = (value: unknown) => {
   itemsPerPage.value = Number(value)
   currentPage.value = 1
-  updateUrl()
-  loadArticles()
+  applyFilters()
 }
 
 /**
  * Update URL with current filters
+ * Articles are loaded by the route.query watcher, or directly if the URL is unchanged
  */
-const updateUrl = () => {
+const applyFilters = async () => {
   const query: Record<string, string> = {}
 
   if (currentPage.value > 1) query.page = currentPage.value.toString()
@@ -434,7 +431,10 @@ const updateUrl = () => {
     query.sort = `${sortBy.value}:${sortOrder.value}`
   }
 
-  router.replace({ query })
+  const failure = await router.replace({ query })
+  if (isNavigationFailure(failure, NavigationFailureType.duplicated)) {
+    loadArticles()
+  }
 }
 
 /**
@@ -461,8 +461,7 @@ const clearFilters = () => {
   sortOrder.value = 'desc'
   itemsPerPage.value = 12
   currentPage.value = 1
-  updateUrl()
-  loadArticles()
+  applyFilters()
 }
 
 // Watch for route changes (when user navigates back/forward)
