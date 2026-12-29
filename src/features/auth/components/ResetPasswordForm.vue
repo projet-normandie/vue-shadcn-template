@@ -119,7 +119,7 @@ const handleSubmit = async () => {
     )
 
     // Redirect to login
-    router.push('/login')
+    router.push({ name: 'Login' })
 
   } catch (err: unknown) {
     const apiError = err as ApiError;

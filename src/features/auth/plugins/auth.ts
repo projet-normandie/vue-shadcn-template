@@ -29,7 +29,7 @@ export default {
 
                     if (!success) {
                         // Refresh failed, redirect to login page
-                        return next('/login')
+                        return next({ name: 'Login', params: { lang: to.params.lang } })
                     }
                 }
             }

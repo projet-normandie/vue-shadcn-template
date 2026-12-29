@@ -29,7 +29,7 @@ const closeDropdown = (_e: MouseEvent) => {
 // Handle logout action
 const handleLogout = async () => {
   await authStore.logout();
-  router.push('/login');
+  router.push({ name: 'Login' });
   showDropdown.value = false;
 };
 

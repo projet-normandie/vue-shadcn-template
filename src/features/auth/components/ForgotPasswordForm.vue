@@ -72,7 +72,7 @@ const handleSubmit = async () => {
 
     // Redirect to login after 3 seconds
     setTimeout(() => {
-      router.push('/login')
+      router.push({ name: 'Login' })
     }, 3000)
 
   } catch (err: unknown) {

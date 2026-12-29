@@ -219,7 +219,7 @@ router.beforeEach((to, _from, next) => {
     const isGuestOnly = to.matched.some(record => record.meta.guest)
 
     if (requiresAuth && !authStore.isAuthenticated) {
-        next('/login')
+        next({ name: 'Login', params: { lang: to.params.lang } })
     } else if (isGuestOnly && authStore.isAuthenticated) {
         // Redirect authenticated users to default language home
         const currentLocale = localStorage.getItem('app-locale') || 'en'

@@ -126,7 +126,7 @@ const handleRegister = async () => {
     )
 
     // Redirect to login page
-    router.push('/login')
+    router.push({ name: 'Login' })
   } catch (err: unknown) {
     const apiError = err as ApiError;
     error.value = apiError.response?.data?.message || t('auth.register.error.default')
