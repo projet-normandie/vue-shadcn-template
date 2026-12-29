@@ -29,8 +29,8 @@
           <!-- Sort -->
           <div>
             <Select
-                :value="`${sortBy}:${sortOrder}`"
-                @update:value="handleSortChange"
+                :model-value="`${sortBy}:${sortOrder}`"
+                @update:model-value="handleSortChange"
             >
               <SelectTrigger>
                 <SelectValue :placeholder="t('article.list.sortBy')" />
@@ -50,8 +50,8 @@
           <!-- Items per page -->
           <div>
             <Select
-                :value="itemsPerPage.toString()"
-                @update:value="handleItemsPerPageChange"
+                :model-value="itemsPerPage.toString()"
+                @update:model-value="handleItemsPerPageChange"
             >
               <SelectTrigger>
                 <SelectValue :placeholder="t('article.list.itemsPerPage')" />
@@ -402,8 +402,8 @@ const handleSearch = () => {
 /**
  * Handle sort change
  */
-const handleSortChange = (value: string) => {
-  const [field, order] = value.split(':')
+const handleSortChange = (value: unknown) => {
+  const [field, order] = String(value).split(':')
   sortBy.value = field
   sortOrder.value = order
   currentPage.value = 1
@@ -414,8 +414,8 @@ const handleSortChange = (value: string) => {
 /**
  * Handle items per page change
  */
-const handleItemsPerPageChange = (value: number) => {
-  itemsPerPage.value = value
+const handleItemsPerPageChange = (value: unknown) => {
+  itemsPerPage.value = Number(value)
   currentPage.value = 1
   updateUrl()
   loadArticles()
