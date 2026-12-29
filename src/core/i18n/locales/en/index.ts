@@ -5,7 +5,7 @@ import layout from './layout.ts'
 import error from './error.ts'
 import articleTranslations from '@/features/article/i18n/locales/en/index.ts'
 import authTranslations from '@/features/auth/i18n/locales/en/index.ts'
-import pwaTranslations from '@/features/pwa/i18n/locales/fr/index.ts'
+import pwaTranslations from '@/features/pwa/i18n/locales/en/index.ts'
 import themeTranslations from '@/features/theme/i18n/locales/en/index.ts'
 import languageTranslations from '@/features/language/i18n/en/index.ts'
 
