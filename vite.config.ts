@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
+import { mockApi } from './mock/plugin.ts'
 
 export default defineConfig({
   optimizeDeps: {
@@ -10,6 +11,7 @@ export default defineConfig({
   },
   plugins: [
     vue(),
+    mockApi(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',

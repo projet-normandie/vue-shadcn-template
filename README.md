@@ -27,6 +27,30 @@ npm run build
 
 # Preview production build
 npm run preview
+
+# Test the mock API
+npm test
+```
+
+## Try It Without a Backend
+
+`npm run dev` serves a mock API from fixtures, so the whole application works right after `npm install`.
+
+| Username | Password | Roles                   |
+|----------|----------|-------------------------|
+| `demo`   | `demo`   | User                    |
+| `admin`  | `admin`  | User, admin, super admin |
+
+- Changes (comments, profile, new accounts...) are kept in memory and reset when the dev server restarts.
+- "Forgot password" prints the reset link in the terminal.
+- Fixtures are in `mock/fixtures/`, routes in `mock/handlers.ts`.
+- The mock API only exists in the dev server: builds and `npm run preview` need a real backend.
+
+To use a real backend, create a `.env.local` file and restart the dev server:
+
+```bash
+API_MOCK=false
+VITE_ROOT_API=http://your-backend.local
 ```
 
 ## Project Structure
